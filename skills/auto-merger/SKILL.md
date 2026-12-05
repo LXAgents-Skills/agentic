@@ -53,6 +53,11 @@ Merge strictly in order. Finish each branch before you start the next.
 9. Verify: `git fetch origin` and `git merge-base --is-ancestor <branch> origin/<default>`.
 10. Move to branch `k+1`.
 
+Each branch carries its own durable repository state (`AGENTS.md`, `.agents/state/`,
+`.agents/history/`, `.agents/decisions/`), as the `agents-memory` skill (plugin
+`lxagents-memory`) requires, so no merge needs a follow-up commit to make the agent docs true.
+A branch that lacks them has not passed its done criteria.
+
 After the last merge, check that the default branch holds the whole stack, and report every
 pull request, its order, and that check.
 
@@ -62,8 +67,9 @@ Classify **every** conflicted hunk before you resolve any of them.
 
 **Simple (resolve it yourself):**
 
-* both sides add separate lines where order does not matter, for example rows in an index, a
-  list of exports, or changelog entries;
+* both sides add separate lines where order does not matter, for example rows in an index
+  (including `.agents/history/history-index.md` and `.agents/decisions/decisions-index.md`),
+  a list of exports, or changelog entries;
 * both sides made the identical change;
 * the conflict is whitespace or formatting only;
 * a lockfile. Regenerate it with the package manager rather than editing it by hand.

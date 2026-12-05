@@ -15,8 +15,13 @@ The handover is `handover.md` in the agentic workspace, at
 `{workspace}/agentic/{org}/{repo}/handover.md`. The workspace is a folder outside every git
 work tree. It is resolved, in order, from `AGENTIC_WORKSPACE`, from a shared folder the user
 or host declares, or from the folder that holds the repository clone. **Never write the
-handover into the repository, and never into `.agents/memory/`.** Work state is not the
-product.
+handover into the repository.** It is run state, and run state is not the product.
+
+The handover does not replace the repository's own durable state. When a step changes the
+repository, that step also updates `AGENTS.md` and the `.agents/state/`, `.agents/history/`
+and `.agents/decisions/` files the change affects, on the same branch, as the `agents-memory`
+skill (plugin `lxagents-memory`) requires. The handover may point to those paths; it never
+copies them, and they never copy it.
 
 The file always holds the **current** state, overwritten in place. The history of why things
 happened is in the append-only decision log beside it, not here.
@@ -73,5 +78,8 @@ continue from what is actually there.
 * Keep the retry counters accurate, because the next step enforces the 3-retry limit from
   them.
 * Never write a secret, a token, or personal data.
+* Before you mark a completed item, check that the branch carries its durable repository
+  state: the history entry and the state files the task made inaccurate. A task without
+  them is in flight, not completed.
 * When the run ends, set **Status** to `done` or `escalated`, and leave the file in place for
   the person who reviews the run.

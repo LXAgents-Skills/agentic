@@ -20,6 +20,12 @@ pass**.
   * the linter and the formatter check;
   * the type checker;
   * the build.
+* **Cover the repository's durable state.** A task that changed the repository has also
+  updated `AGENTS.md` and the `.agents/` files the change made inaccurate, and added a history
+  entry under `.agents/history/`, as the `agents-memory` skill (plugin `lxagents-memory`)
+  requires. Make that a command: `git diff --name-only <base>...HEAD -- AGENTS.md .agents/`
+  must list the new history entry, and the repository's own agent-doc validator, if it has
+  one, must exit 0.
 * **At least one criterion must exercise the new behaviour.** If no existing test does, write
   one. A suite that passes without touching your change proves nothing about it.
 * **Pass means exit code 0, and output you read.** "No tests found", a skipped suite, or a

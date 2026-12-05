@@ -48,3 +48,14 @@ Converts `LXAgents-Skills/agentic` from a Rust Skill MCP server (one tool per fi
 - `AGENTS.md` got its frontmatter and a corrected opening paragraph so `scripts/validate.sh` passes; task 4 rewrites the rest.
 - Verification: `./scripts/validate.sh` and `claude plugin validate .` pass.
 - Next: task 3 fixes the work-state rules that conflict with the memory layout.
+
+### Task 3 — fix/memory-conflicts
+
+- The skills used to say all work state stays outside the repository and never in the old task-memory folder. Memory wins: only in-flight run state (decision log, handover, escalation notes) stays in the agentic workspace; durable repository state (`AGENTS.md`, `.agents/state/`, `.agents/history/`, `.agents/decisions/`) is written in the repository as the `agents-memory` skill requires.
+- `skills/workspace/SKILL.md`: a table of the two kinds of state, a rule for each, and a ban on copying MCP, plugin, or skill content into a repository. Its description names the durable-state exception.
+- `skills/state-manager/SKILL.md`: the handover never replaces or copies durable state; an item is completed only when its branch carries its history entry and state updates.
+- `skills/decision-maker/SKILL.md`: a significant technical decision taken autonomously is also recorded in `.agents/decisions/`; run-only choices stay in the log.
+- `skills/self-corrector/SKILL.md`: the done criteria cover the durable agent-doc updates, as a command.
+- `skills/auto-merger/SKILL.md`: each branch carries its own durable state; agent-doc index rows are simple conflicts.
+- Every reference to the old task-memory folder is gone from `skills/`.
+- Verification: `./scripts/validate.sh` passes.

@@ -1,22 +1,38 @@
 ---
 name: workspace
-description: Find the agentic workspace, the folder outside every git repository where an autonomous run writes its in-flight run state (the decision log, the handover between steps, escalation notes). Use this skill once at the start of every autonomous or unattended run, before the first decision, handover or escalation is written, and whenever the user says they are away, asks you to work autonomously or without check-ins, or has pre-approved merges.
+description: Find the agentic workspace, the folder outside every git repository where an autonomous run writes its in-flight run state (the decision log, the handover between steps, escalation notes). Use this skill once at the start of every autonomous or unattended run, before the first decision, handover or escalation is written, and whenever the user says they are away, asks you to work autonomously or without check-ins, or has pre-approved merges. Durable repository state (AGENTS.md, .agents/state, .agents/history, .agents/decisions) still goes in the repository as the agents-memory skill requires.
 ---
 
 # Agentic Workspace
 
-An autonomous run produces **work state**: the decision log, the handover between steps, and
-escalation notes. Work state describes a run in flight. It is not the product, so it is
-**never written into a repository**.
+An autonomous run produces two kinds of state, and they go to two different places.
 
-## The rule
+| State | What it is | Where it goes |
+|---|---|---|
+| **Run state** | The decision log, the handover between steps, and escalation notes. It describes one run in flight. | The **agentic workspace**, a folder outside every git work tree. This skill finds it. |
+| **Durable repository state** | What the repository's agent docs must keep: `AGENTS.md` updates, `.agents/state/`, `.agents/history/` entries, and `.agents/decisions/` records. | **In the repository**, as the `agents-memory` skill (plugin `lxagents-memory`) requires, committed on the branch with the work it describes. |
 
-* Work state goes in the **agentic workspace**, a folder that is not inside any git work tree.
-* Never write work state into a repository. That means not in `.agents/memory/`, not in any
-  other tracked path, and not in an untracked or git-ignored file inside a work tree either.
-  An ignored file is still one `git add -f` or one changed `.gitignore` away from history.
+## The rule for run state
+
+* Run state goes in the agentic workspace, a folder that is not inside any git work tree.
+* Never write run state into a repository: not in any tracked path, and not in an untracked or
+  git-ignored file inside a work tree either. An ignored file is still one `git add -f` or one
+  changed `.gitignore` away from history.
 * Never write it to a temporary folder such as `/tmp` or `%TEMP%`. The next agent has to find
   it, and a temporary folder can be gone by then.
+
+## The rule for durable repository state
+
+* An autonomous run updates `AGENTS.md` and `.agents/**` in every task that changes the
+  repository, exactly as it would with a person watching. Being unattended is not a reason to
+  skip it.
+* A significant technical decision taken autonomously is also recorded as a decision record in
+  the repository's `.agents/decisions/`, beside its entry in the run's decision log.
+* Do not copy run state into the repository. The decision log and the handover stay in the
+  workspace; the repository gets only what its own agent docs require, written about the
+  repository, not about the run.
+* Never write the content of an MCP server, a plugin, or a skill, these skills included, into a
+  repository. Follow it; do not store it.
 
 ## Finding the workspace
 
