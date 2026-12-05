@@ -59,3 +59,17 @@ Converts `LXAgents-Skills/agentic` from a Rust Skill MCP server (one tool per fi
 - `skills/auto-merger/SKILL.md`: each branch carries its own durable state; agent-doc index rows are simple conflicts.
 - Every reference to the old task-memory folder is gone from `skills/`.
 - Verification: `./scripts/validate.sh` passes.
+
+### Task 4 — docs/agents-memory
+
+- `AGENTS.md` rewritten in the memory format: summary, repository map, boundaries, links, and Working Rules. The shared-instruction tool tables and session-start calls are gone.
+- Converted the old agent docs and deleted their folders (index, rules, wiki, and task memory):
+  - The three task records became [[2026-11-11-agentic-repository-bootstrap]], [[2026-11-11-typescript-migration]], and [[2026-11-15-rust-migration]], dated from their own content and commits.
+  - Their decisions became [[0001-work-state-outside-repository]] (superseded), [[0002-rust-mcp-server]] (superseded), and [[0005-auto-merger-keeps-hard-limits]]; this conversion added [[0003-ship-as-skill-plugin]] and [[0004-split-run-state-from-durable-state]].
+  - The repository rules and repository map became [[plugin-layout]] and [[skill-set]]; the version rule became [[cut-a-release]]; the tool-authoring rule became [[add-a-skill]].
+  - Dropped as server-only: the tool-ID rule, the HTTP-auth rule, the automation-hub rule, the cargo commands, the stdout ban, and the source-file map.
+  - The routing indexes were deleted; `AGENTS.md`, [[history-index]], and [[decisions-index]] are the only indexes.
+- Added [[maintain-agent-docs]], [[project-status]], and [[known-issues]].
+- `README.md` describes the plugin, both install routes, the skill triggers, the failsafes, and the run-state versus durable-state split.
+- `wiki/`: deleted `environments/docker.md` and `environments/env.md`; renamed `guides/add-a-tool.md` to `guides/add-a-skill.md`; rewrote `guides/install-by-git-clone.md`, `information/architecture.md`, and `information/overview.md`; updated `information/agentic-pipeline.md` for skill names and durable state. The released changelogs are unchanged.
+- Verification: `./scripts/validate.sh` and `claude plugin validate .` pass; the Section 11 checks print nothing.
