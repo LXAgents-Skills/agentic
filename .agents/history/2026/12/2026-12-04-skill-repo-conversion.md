@@ -37,3 +37,14 @@ Converts `LXAgents-Skills/agentic` from a Rust Skill MCP server (one tool per fi
 
 - Added this record, `.agents/history/history-index.md`, and `.agents/state/open-work.md`.
 - Nothing else changed. Next: task 2 removes the server and adds the plugin.
+
+### Task 2 — refactor/skill-repo
+
+- Removed the Rust server and everything that only served it: `src/`, `build.rs`, `Cargo.toml`, `Cargo.lock`, `tests/`, `rustfmt.toml`, `Dockerfile`, `.dockerignore`, and `target/` from `.gitignore`.
+- Moved the five files in `content/agentic/` to `skills/{name}/SKILL.md`: `workspace`, `state-manager`, `decision-maker`, `self-corrector`, `auto-merger`. Each skill name is the old tool ID without its prefix, underscores to hyphens.
+- Deleted the hub `content/automation.md`. Its trigger for each tool is now in that skill's `description`, which also triggers when the user is away, wants autonomous work, or pre-approved merges.
+- Bodies say "skill" where they said "tool"; the decision maker names `auto-merger` as the skill that owns merging.
+- Added `.claude-plugin/plugin.json` (version `0.1.2`, carried over from `Cargo.toml`), `.claude-plugin/marketplace.json`, and `scripts/validate.sh`.
+- `AGENTS.md` got its frontmatter and a corrected opening paragraph so `scripts/validate.sh` passes; task 4 rewrites the rest.
+- Verification: `./scripts/validate.sh` and `claude plugin validate .` pass.
+- Next: task 3 fixes the work-state rules that conflict with the memory layout.
