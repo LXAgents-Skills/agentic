@@ -19,11 +19,11 @@ Converts `LXAgents-Skills/agentic` from a Rust Skill MCP server (one tool per fi
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Record the plan and the minimal memory skeleton | `plan/skill-repo` | |
-| 2 | Remove the Rust server, Docker and tests; move `content/` to `skills/`; add `.claude-plugin/` and `scripts/validate.sh` | `refactor/skill-repo` | |
-| 3 | Split run state (workspace) from durable repository state (`.agents/`) in the five skills | `fix/memory-conflicts` | |
-| 4 | Convert `AGENTS.md` and `.agents/` to the memory layout; rewrite `README.md` and `wiki/` for a skill repository | `docs/agents-memory` | |
-| 5 | Release 0.1.3 | `release/0.1.3` | |
+| 1 | Record the plan and the minimal memory skeleton | `plan/skill-repo` | #15 |
+| 2 | Remove the Rust server, Docker and tests; move `content/` to `skills/`; add `.claude-plugin/` and `scripts/validate.sh` | `refactor/skill-repo` | #16 |
+| 3 | Split run state (workspace) from durable repository state (`.agents/`) in the five skills | `fix/memory-conflicts` | #17 |
+| 4 | Convert `AGENTS.md` and `.agents/` to the memory layout; rewrite `README.md` and `wiki/` for a skill repository | `docs/agents-memory` | #18 |
+| 5 | Release 0.1.3 | `release/0.1.3` | #19 |
 
 ## Decisions
 
@@ -73,3 +73,10 @@ Converts `LXAgents-Skills/agentic` from a Rust Skill MCP server (one tool per fi
 - `README.md` describes the plugin, both install routes, the skill triggers, the failsafes, and the run-state versus durable-state split.
 - `wiki/`: deleted `environments/docker.md` and `environments/env.md`; renamed `guides/add-a-tool.md` to `guides/add-a-skill.md`; rewrote `guides/install-by-git-clone.md`, `information/architecture.md`, and `information/overview.md`; updated `information/agentic-pipeline.md` for skill names and durable state. The released changelogs are unchanged.
 - Verification: `./scripts/validate.sh` and `claude plugin validate .` pass; the Section 11 checks print nothing.
+
+### Task 5 — release/0.1.3
+
+- `.claude-plugin/plugin.json` `version` is `0.1.3`, a patch bump, the owner's default.
+- Added `wiki/logs/0/1/3/CHANGELOG.md`.
+- Filled the PR column (#15 to #19), removed the item from [[open-work]], and updated [[project-status]]. No git tag.
+- Verification: `./scripts/validate.sh` and `claude plugin validate .` pass.
