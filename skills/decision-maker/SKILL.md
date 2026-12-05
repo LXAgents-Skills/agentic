@@ -45,8 +45,10 @@ Merging your own run's branches is not on this list. That has its own skill,
 4. **Choose** the option that analysis recommends. If two options tie, take the more
    reversible one.
 5. **Write the audit entry** (below). This step comes before you act, every time.
+   If the decision is a significant technical one, also plan its decision record (below).
 6. **Execute** the chosen option.
-7. **Report** the decision in the run's final report, one line for each decision.
+7. **Record it in the repository** when it is a significant technical decision (below).
+8. **Report** the decision in the run's final report, one line for each decision.
 
 ## Decision Audit Trail
 
@@ -54,8 +56,7 @@ Before you execute a decision, append an entry to `decision-log.md` in the agent
 That file lives at `{workspace}/agentic/{org}/{repo}/decision-log.md`, where the workspace is
 a folder outside every git work tree. The workspace is resolved, in order, from
 `AGENTIC_WORKSPACE`, from a shared folder the user or host declares, or from the folder that
-holds the repository clone. **Never write the log into the repository, and never into
-`.agents/memory/`.**
+holds the repository clone. **Never write the log into the repository.** It is run state.
 
 ```markdown
 ## {UTC timestamp, ISO 8601} — {short title}
@@ -76,3 +77,22 @@ holds the repository clone. **Never write the log into the repository, and never
 * The log is append-only. To reverse an earlier decision, write a new entry that names the
   one it reverses. Never edit or delete a past entry.
 * Never write a secret, a token, or personal data into an entry.
+
+## Decision records in the repository
+
+The decision log is the run's audit trail and stays outside the repository. A decision that
+the repository itself has to remember is also recorded in the repository, in its
+`.agents/decisions/` folder and index, as the `agents-memory` skill (plugin `lxagents-memory`)
+requires.
+
+* **Record it when** the decision shapes the repository beyond this run: a dependency, a
+  library or a runtime; an architecture, module boundary or data format; a public interface;
+  a repository convention; or a choice that reverses an earlier decision record.
+* **Do not record** choices that only steer the run, such as which task to do first or how
+  to word a commit. Those stay in the decision log.
+* Write it on the branch that carries the work, in the same commit or the same task.
+  Write it about the repository: the context, the decision, its consequences, and the
+  evidence in the repository. Leave out the run's timestamps, workspace paths, and anything
+  that is only true for the run.
+* To change an earlier decision, write a new record and mark the old one superseded, as that
+  skill directs. Never edit the decision log entry to match.
