@@ -11,3 +11,6 @@ updated: 2026-12-04
 ## 2026
 
 - 2026-12-04: [[2026-12-04-skill-repo-conversion|Skill Repository Conversion]]
+- 2026-11-15: [[2026-11-15-rust-migration|Rust Migration]]
+- 2026-11-11: [[2026-11-11-typescript-migration|TypeScript Migration]]
+- 2026-11-11: [[2026-11-11-agentic-repository-bootstrap|Agentic Repository Bootstrap]]
