@@ -1,11 +1,11 @@
 ---
 name: state-manager
-description: Write and read Handover Artifacts so the next agent or tool continues a run where the last one stopped - current state, completed work with evidence, and next steps - kept outside the repository.
+description: Write and read the Handover Artifact so the next agent, step or session continues an autonomous run exactly where the last one stopped: current state, completed work with evidence, executable next steps, retry counters. Use this skill whenever an autonomous run starts or resumes, a step ends, work passes to another agent, the context is about to be compacted, or the run stops or escalates, and in any session where the user is away, wants unattended work, or has pre-approved merges.
 ---
 
 # State Manager
 
-Each tool in an autonomous pipeline does one thing, so no tool remembers what the one before
+Each skill in an autonomous pipeline does one thing, so no step remembers what the one before
 it did. The **Handover Artifact** carries that memory. Each step writes it, and the next step
 reads it first.
 
@@ -23,7 +23,7 @@ happened is in the append-only decision log beside it, not here.
 
 ## When to write it
 
-* at the end of every step, before the next step or tool starts;
+* at the end of every step, before the next step or skill starts;
 * before handing work to another agent;
 * when the run escalates to a human or stops for any reason;
 * before your context is likely to be compacted or the session to end.

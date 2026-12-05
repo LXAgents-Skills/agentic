@@ -1,12 +1,17 @@
+---
+name: Agent Entry File
+description: Entry point for AI agents working in LXAgents-Skills/agentic. Summarizes the repository and links to detailed docs, skills, current state, and history.
+tags:
+  - agents/entry
+updated: 2026-12-04
+---
+
 # AGENTS.md
 
-This repository is `LXAgents-Skills/agentic`: a Skill MCP server in Rust, built on the official
-MCP Rust SDK (`rmcp`) with `axum` for HTTP, compiled by cargo to one binary,
-`target/release/lxagents-agentic`, that serves every markdown file in [`content/`](content/) read-only as its own tool.
-Server ID `lxagents-agentic`, tool prefix `lxagents_skills_agentic_`. The set serves fully
-autonomous, agentic workflows, and the work state its tools describe is written to a
-workspace outside the repository, never to `.agents/memory/`.
-
+This repository is `LXAgents-Skills/agentic`: the Claude Code plugin `lxagents-agentic`, which is also
+its own marketplace and ships one Agent Skill per folder in [`skills/`](skills/). The skills serve
+fully autonomous, agentic workflows. The rest of this file still describes the removed server and is
+rewritten by the docs/agents-memory task.
 
 ## Two sets, two roles
 

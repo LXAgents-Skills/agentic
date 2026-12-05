@@ -1,0 +1,12 @@
+{
+  "name": "lxagents-agentic",
+  "displayName": "LXAgents Agentic",
+  "version": "0.1.2",
+  "description": "Autonomous, agentic workflows: decide without waiting, verify with commands, hand over between steps, and rebase-merge a run's own stacked branches, each with a failsafe.",
+  "author": {
+    "name": "LXAgents"
+  },
+  "repository": "https://github.com/LXAgents-Skills/agentic",
+  "license": "MIT",
+  "keywords": ["agents", "autonomous", "agentic", "skills", "auto-merge", "handover"]
+}

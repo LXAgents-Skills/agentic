@@ -1,6 +1,6 @@
 ---
 name: workspace
-description: Where an autonomous run writes its work state (decision log, handover, escalations) - a workspace folder outside every git repository, never .agents/memory/ - and how to find it.
+description: Find the agentic workspace, the folder outside every git repository where an autonomous run writes its in-flight run state (the decision log, the handover between steps, escalation notes). Use this skill once at the start of every autonomous or unattended run, before the first decision, handover or escalation is written, and whenever the user says they are away, asks you to work autonomously or without check-ins, or has pre-approved merges.
 ---
 
 # Agentic Workspace

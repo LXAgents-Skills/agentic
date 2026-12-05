@@ -1,11 +1,11 @@
 ---
 name: self-corrector
-description: Prove a finished task works with commands, not judgment - Measurable Done Criteria, then fix and re-verify with a Circuit Breaker of at most 3 retries before escalating to a human.
+description: Prove a finished task works with commands, not judgment: write Measurable Done Criteria, run them, fix and re-verify under a Circuit Breaker of at most 3 retries, then escalate. Use this skill whenever a task is built and you are about to call it done, commit it as done, or hand it to a merge, and always in autonomous or unattended runs where no human reviews the result.
 ---
 
 # Self Corrector
 
-A task is not done because it looks done. It is done when a command says so. This tool runs
+A task is not done because it looks done. It is done when a command says so. This skill runs
 after a task is built and before it is called done, committed as done, or handed to a merge.
 
 ## Measurable Done Criteria

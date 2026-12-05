@@ -1,12 +1,12 @@
 ---
 name: decision-maker
-description: Resolve a question, ambiguity or blocker without waiting for a human - analyze the options, pick the recommended one, log a Decision Audit Trail entry, then execute it.
+description: Resolve a question, ambiguity or blocker without waiting for a human: list the options, pick the recommended one, log a Decision Audit Trail entry, then execute it; escalate only irreversible choices. Use this skill every time you would otherwise ask the user a question and wait, especially when the user says they are away, asks you to decide on your own, work autonomously, or not to stop for questions.
 ---
 
 # Decision Maker
 
 An autonomous run does not stop to ask when the way forward is unclear. It decides, writes
-down why, and continues. This tool covers the decision. The audit entry is what makes the
+down why, and continues. This skill covers the decision. The audit entry is what makes the
 decision safe to take alone, because a person reading the log later can check the reasoning
 and undo the choice.
 
@@ -28,8 +28,8 @@ choosing, when an option would:
 * spend money, send a message outside the project, or publish a package or a release tag;
 * create, rotate, read out or widen a secret or a permission.
 
-Merging your own run's branches is not on this list. That has its own tool and its own
-protocol.
+Merging your own run's branches is not on this list. That has its own skill,
+`auto-merger`, and its own protocol.
 
 ## Procedure
 

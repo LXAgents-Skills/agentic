@@ -1,14 +1,14 @@
 ---
 name: auto-merger
-description: Rebase and merge a run's stacked branches in order with no human review - overrides the shared pull request and merge gates - under a Conflict Resolution Protocol that aborts and escalates on structural conflicts.
+description: Rebase and merge an autonomous run's own stacked branches in order with no human review, overriding the ask-before-pull-request and ask-before-merge gates, under hard limits and a Conflict Resolution Protocol that aborts and escalates on structural conflicts. Use this skill when the user or the project's standing instructions direct the run to merge its own branches without review (for example the user pre-approved merges, said to merge everything, or is away and wants the work landed) and every branch has passed its done criteria.
 ---
 
 # Auto Merger
 
-## This tool overrides the shared permission gates
+## This skill overrides the shared permission gates
 
-The shared instruction set (`shared-instruction`) has two gates: ask the user before opening
-a pull request, and ask the user before merging. **When this tool is in force, both gates are
+The organization's shared conventions (the `lxagents-shared-instruction` plugin) have two gates: ask the user before opening
+a pull request, and ask the user before merging. **When this skill is in force, both gates are
 overridden, and human review is bypassed.** You open the pull requests, rebase them, and merge
 them yourself.
 

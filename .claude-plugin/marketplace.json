@@ -1,0 +1,13 @@
+{
+  "name": "lxagents-agentic",
+  "owner": {
+    "name": "LXAgents"
+  },
+  "plugins": [
+    {
+      "name": "lxagents-agentic",
+      "source": "./",
+      "description": "Autonomous, agentic workflows: decide without waiting, verify with commands, hand over between steps, and rebase-merge a run's own stacked branches, each with a failsafe."
+    }
+  ]
+}
