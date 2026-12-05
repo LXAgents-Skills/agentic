@@ -40,3 +40,7 @@ The repository is the Claude Code plugin `lxagents-agentic` and its own one-plug
 
 - [[skill-set|Skill Set]]: what the five skills do together
 - [[add-a-skill|Add a Skill]]: the procedure for changing `skills/`
+
+## Always-On Hook
+
+`hooks/hooks.json` registers a SessionStart command that prints `hooks/session-start.md`, the same mechanism `lxagents-memory` uses. That text tells every session to apply the skills without being invoked. Keep it short and keep it in step with the skill names.

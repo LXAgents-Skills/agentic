@@ -89,3 +89,7 @@ auto-merger ─ rebase and merge the stack in order
 ## Licence
 
 MIT — see [`LICENSE`](LICENSE).
+
+## Always On
+
+The plugin ships a SessionStart hook (`hooks/`), so its skills apply in every session without being invoked, like `lxagents-memory`.
