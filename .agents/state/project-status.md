@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the repository, including implemented capabilities, build and test health, and maturity, as last verified.
 tags:
   - agents/state
-updated: 2026-12-05
+updated: 2026-12-14
 ---
 
 # Project Status
@@ -30,4 +30,4 @@ updated: 2026-12-05
 
 ## Last Change
 
-- [[2026-12-04-skill-repo-conversion|2026-12-04 Skill Repository Conversion]]
+- [[2026-12-14-repository-skill-folders|Move Repository Skills to Skill Folders]]

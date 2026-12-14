@@ -42,9 +42,9 @@ This repository is `LXAgents-Skills/agentic`. Its product is the Claude Code plu
 
 ## Skills
 
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
-- [Add a Skill](.agents/skills/plugin/add-a-skill.md): add, rename, change, or remove a skill under `skills/`
-- [Cut a Release](.agents/skills/release/cut-a-release.md): bump the plugin version and write the changelog
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
+- [Add a Skill](.agents/skills/add-a-skill/SKILL.md): add, rename, change, or remove a skill under `skills/`
+- [Cut a Release](.agents/skills/cut-a-release/SKILL.md): bump the plugin version and write the changelog
 
 ## State and History
 
@@ -57,7 +57,7 @@ This repository is `LXAgents-Skills/agentic`. Its product is the Claude Code plu
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
 - Never write the content of MCP servers, plugins, or external skills into this repository. This repository's own `skills/` is the only exception, because it is the product.
-- Never change the version without the owner's approval; see [Cut a Release](.agents/skills/release/cut-a-release.md).
+- Never change the version without the owner's approval; see [Cut a Release](.agents/skills/cut-a-release/SKILL.md).
 - Never write a link or identifier for an assistant or tool session into a file, commit, branch, tag, or pull request.
