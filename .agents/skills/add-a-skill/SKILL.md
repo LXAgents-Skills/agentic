@@ -1,13 +1,9 @@
 ---
-name: Add a Skill
+name: add-a-skill
 description: Add, rename, change, or remove a skill under skills/ and write the description that triggers it. Use it for any change to skills/.
-tags:
-  - agents/skill
-  - area/plugin
-related:
-  - "[[plugin-layout]]"
-  - "[[skill-set]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/plugin
+  updated: "2026-12-04"
 ---
 
 # Add a Skill
@@ -30,7 +26,7 @@ Adds or changes one skill in `skills/` so it validates and triggers reliably.
    ```
 3. Write the body: one purpose, complete on its own. Name another skill of this plugin by its skill name in inline code. Keep run state in the workspace and durable state in `.agents/` ([[skill-set#^run-state-rule]]).
 4. Update [[skill-set]] and the Repository Map in `AGENTS.md`, plus `README.md` and `wiki/information/agentic-pipeline.md`.
-5. Add a history entry ([[maintain-agent-docs]]).
+5. Add a history entry ([Maintain Agent Docs](../maintain-agent-docs/SKILL.md)).
 
 ## Changing, Renaming, Removing
 

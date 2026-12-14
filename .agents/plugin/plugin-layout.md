@@ -6,7 +6,7 @@ tags:
   - area/plugin
 related:
   - "[[skill-set]]"
-  - "[[add-a-skill]]"
+  - "[Add a Skill](../skills/add-a-skill/SKILL.md)"
 source-paths:
   - .claude-plugin/
   - skills/
@@ -33,13 +33,13 @@ The repository is the Claude Code plugin `lxagents-agentic` and its own one-plug
 - `SKILL.md` frontmatter has exactly `name` and `description`. The `description` is one line, at most 1024 characters, with no angle brackets.
 - The `description` says what the skill does and when to use it, including the autonomy triggers (the user is away, wants autonomous or unattended work, or pre-approved merges). It is the only trigger; there is no hub or router skill.
 - Inside a skill body, refer to another skill of this plugin by its skill name in inline code, for example `auto-merger`. Clients namespace them as `lxagents-agentic:{skill-name}`.
-- The version is written only in `.claude-plugin/plugin.json`. See [[cut-a-release]].
+- The version is written only in `.claude-plugin/plugin.json`. See [Cut a Release](../skills/cut-a-release/SKILL.md).
 - Install routes documented for people: `/plugin install lxagents-agentic --marketplace LXAgents-Skills/agentic`, or clone and run `claude --plugin-dir <clone>`.
 
 ## Related
 
 - [[skill-set|Skill Set]]: what the five skills do together
-- [[add-a-skill|Add a Skill]]: the procedure for changing `skills/`
+- [Add a Skill](../skills/add-a-skill/SKILL.md): the procedure for changing `skills/`
 
 ## Always-On Hook
 
