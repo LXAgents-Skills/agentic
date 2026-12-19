@@ -1,6 +1,6 @@
 ---
 name: workspace
-description: Find the agentic workspace, the folder outside every git repository where an autonomous run writes its in-flight run state (the decision log, the handover between steps, escalation notes). Use this skill once at the start of every autonomous or unattended run, before the first decision, handover or escalation is written, and whenever the user says they are away, asks you to work autonomously or without check-ins, or has pre-approved merges. Durable repository state (AGENTS.md, .agents/state, .agents/history, .agents/decisions) still goes in the repository as the agents-memory skill requires.
+description: Find the agentic workspace, the folder outside every git repository where an autonomous run writes its in-flight run state (the decision log, the handover between steps, escalation notes). Use this skill once at the start of every autonomous or unattended run, before the first decision, handover or escalation is written, and whenever the user says they are away, asks you to work autonomously or without check-ins, or has pre-approved merges. Durable repository state (AGENTS.md, .agents/state, .agents/history, .agents/decisions) still goes in the repository.
 ---
 
 # Agentic Workspace
@@ -10,7 +10,7 @@ An autonomous run produces two kinds of state, and they go to two different plac
 | State | What it is | Where it goes |
 |---|---|---|
 | **Run state** | The decision log, the handover between steps, and escalation notes. It describes one run in flight. | The **agentic workspace**, a folder outside every git work tree. This skill finds it. |
-| **Durable repository state** | What the repository's agent docs must keep: `AGENTS.md` updates, `.agents/state/`, `.agents/history/` entries, and `.agents/decisions/` records. | **In the repository**, as the `agents-memory` skill (plugin `lxagents-memory`) requires, committed on the branch with the work it describes. |
+| **Durable repository state** | What the repository's agent docs must keep: `AGENTS.md` updates, `.agents/state/`, `.agents/history/` entries, and `.agents/decisions/` records. | **In the repository**, as the repository's agent docs require, committed on the branch with the work it describes. |
 
 ## The rule for run state
 

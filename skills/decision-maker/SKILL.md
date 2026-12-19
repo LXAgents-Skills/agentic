@@ -28,8 +28,8 @@ choosing, when an option would:
 * spend money, send a message outside the project, or publish a package or a release tag;
 * create, rotate, read out or widen a secret or a permission.
 
-Merging your own run's branches is not on this list. That has its own skill,
-`auto-merger`, and its own protocol.
+Merging your own run's branches is not on this list: it follows a stricter protocol of its
+own, with hard limits and a conflict protocol.
 
 ## Procedure
 
@@ -82,8 +82,8 @@ holds the repository clone. **Never write the log into the repository.** It is r
 
 The decision log is the run's audit trail and stays outside the repository. A decision that
 the repository itself has to remember is also recorded in the repository, in its
-`.agents/decisions/` folder and index, as the `agents-memory` skill (plugin `lxagents-memory`)
-requires.
+`.agents/decisions/` folder and index, as the repository's agent docs
+require.
 
 * **Record it when** the decision shapes the repository beyond this run: a dependency, a
   library or a runtime; an architecture, module boundary or data format; a public interface;
@@ -94,5 +94,4 @@ requires.
   Write it about the repository: the context, the decision, its consequences, and the
   evidence in the repository. Leave out the run's timestamps, workspace paths, and anything
   that is only true for the run.
-* To change an earlier decision, write a new record and mark the old one superseded, as that
-  skill directs. Never edit the decision log entry to match.
+* To change an earlier decision, write a new record and mark the old one superseded. Never edit the decision log entry to match.

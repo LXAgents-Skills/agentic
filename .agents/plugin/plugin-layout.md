@@ -43,4 +43,4 @@ The repository is the Claude Code plugin `lxagents-agentic` and its own one-plug
 
 ## Always-On Hook
 
-`hooks/hooks.json` registers a SessionStart command that prints `hooks/session-start.md`, the same mechanism `lxagents-memory` uses. That text tells every session to apply the skills without being invoked. Keep it short and keep it in step with the skill names.
+`hooks/hooks.json` registers a SessionStart command that prints `skills/auto/SKILL.md`, the index of every skill with its trigger and untrigger, so every session reads it without invoking a skill. `scripts/validate.sh` checks that `auto` lists every skill with its own id and description, and that no other skill names a skill.

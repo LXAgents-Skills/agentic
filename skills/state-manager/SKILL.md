@@ -5,7 +5,7 @@ description: Write and read the Handover Artifact so the next agent, step or ses
 
 # State Manager
 
-Each skill in an autonomous pipeline does one thing, so no step remembers what the one before
+Each step in an autonomous pipeline does one thing, so no step remembers what the one before
 it did. The **Handover Artifact** carries that memory. Each step writes it, and the next step
 reads it first.
 
@@ -19,8 +19,8 @@ handover into the repository.** It is run state, and run state is not the produc
 
 The handover does not replace the repository's own durable state. When a step changes the
 repository, that step also updates `AGENTS.md` and the `.agents/state/`, `.agents/history/`
-and `.agents/decisions/` files the change affects, on the same branch, as the `agents-memory`
-skill (plugin `lxagents-memory`) requires. The handover may point to those paths; it never
+and `.agents/decisions/` files the change affects, on the same branch, as the repository's
+agent docs require. The handover may point to those paths; it never
 copies them, and they never copy it.
 
 The file always holds the **current** state, overwritten in place. The history of why things
@@ -28,7 +28,7 @@ happened is in the append-only decision log beside it, not here.
 
 ## When to write it
 
-* at the end of every step, before the next step or skill starts;
+* at the end of every step, before the next step starts;
 * before handing work to another agent;
 * when the run escalates to a human or stops for any reason;
 * before your context is likely to be compacted or the session to end.

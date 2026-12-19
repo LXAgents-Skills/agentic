@@ -74,8 +74,8 @@ auto-merger ─ rebase and merge the stack in order
   `AGENTIC_WORKSPACE`; a shared folder the user, the project or the host declares; the folder
   that holds the repository clone. If none qualifies, the agent stops and asks.
 - **Durable repository state** (`AGENTS.md`, `.agents/state/`, `.agents/history/`,
-  `.agents/decisions/`) is written in the repository, with the work, as the `agents-memory`
-  skill from `lxagents-memory` requires. Significant decisions taken autonomously also get a
+  `.agents/decisions/`) is written in the repository, with the work, as the repository's
+  agent docs require. Significant decisions taken autonomously also get a
   decision record there.
 
 ## Documentation
@@ -92,4 +92,4 @@ MIT — see [`LICENSE`](LICENSE).
 
 ## Always On
 
-The plugin ships a SessionStart hook (`hooks/`), so its skills apply in every session without being invoked, like `lxagents-memory`.
+The plugin ships a SessionStart hook (`hooks/`) that prints `skills/auto/SKILL.md`, the index of every skill with its trigger and untrigger, so every session reads it without invoking a skill.
