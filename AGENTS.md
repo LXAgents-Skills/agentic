@@ -11,7 +11,7 @@ updated: 2026-12-04
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-This repository is `LXAgents-Skills/agentic`. Its product is the Claude Code plugin `lxagents-agentic`, which is also its own one-plugin marketplace. The plugin ships five Agent Skills for fully autonomous, agentic runs, one folder each under `skills/`. There is no server and no build step.
+This repository is `LXAgents-Skills/agentic`. Its product is the Claude Code plugin `lxagents-agentic`, which is also its own one-plugin marketplace. The plugin ships five Agent Skills for fully autonomous, agentic runs, plus the `auto` index skill, one folder each under `skills/`. There is no server and no build step.
 
 ## Tech Stack
 
@@ -23,7 +23,7 @@ This repository is `LXAgents-Skills/agentic`. Its product is the Claude Code plu
 
 | Path | Purpose |
 |------|---------|
-| `skills/{skill-name}/SKILL.md` | The product: one skill per folder (`workspace`, `state-manager`, `decision-maker`, `self-corrector`, `auto-merger`) |
+| `skills/{skill-name}/SKILL.md` | The product: one skill per folder (`workspace`, `state-manager`, `decision-maker`, `self-corrector`, `auto-merger`), plus `auto`, the index of every skill printed at session start |
 | `.claude-plugin/plugin.json` | Plugin manifest; the only place the version is written |
 | `.claude-plugin/marketplace.json` | One-plugin marketplace, source `./` |
 | `scripts/validate.sh` | Validates manifests, every `SKILL.md`, and agent-doc frontmatter |
@@ -32,7 +32,7 @@ This repository is `LXAgents-Skills/agentic`. Its product is the Claude Code plu
 
 ## Key Boundaries
 
-- Each skill has one purpose, and its `description` carries its own trigger. There is no router skill. See [Plugin Layout](.agents/plugin/plugin-layout.md).
+- Each skill has one purpose, its `description` carries its own trigger, and it never names another skill. Only `skills/auto/SKILL.md` lists them together. See [Plugin Layout](.agents/plugin/plugin-layout.md).
 - The skills send in-flight run state to a workspace outside the repository, and durable repository state to `.agents/`. See [Skill Set](.agents/plugin/skill-set.md).
 
 ## Documentation

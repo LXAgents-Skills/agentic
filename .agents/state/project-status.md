@@ -9,7 +9,7 @@ updated: 2026-12-14
 # Project Status
 
 > [!abstract] Snapshot
-> The repository is the `lxagents-agentic` skill plugin, version `0.1.4`, with five skills and no server. The conversion from the Rust MCP server is complete.
+> The repository is the `lxagents-agentic` skill plugin, version `0.1.4`, with five skills, the `auto` index, and no server. The conversion from the Rust MCP server is complete.
 
 ## Implemented Capabilities
 
